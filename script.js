@@ -18,7 +18,8 @@
   var url = (config.supabaseUrl || "").replace(/\/+$/, "");
   var key = config.supabaseKey || "";
   var trackingOn = Boolean(url && key && key.indexOf("sb_secret_") !== 0);
-  var tag = (params.get("k") || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
+  var hashParams = new URLSearchParams(location.hash.slice(1));
+var tag = (params.get("k") || hashParams.get("k") || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
   var visitorId;
 
   function randomId() {
