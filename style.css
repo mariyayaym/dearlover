@@ -198,4 +198,15 @@ body.opened .curtain-right { transform: translateX(76%) skewX(2deg); }
     margin: 15px auto;
 }
 
+body {
+  min-height: 100%;
+}
+
+body.site-background {
+  background-image: url("background.jpg") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
 }
