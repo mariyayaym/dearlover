@@ -53,7 +53,7 @@
     .controls button:hover { background:#f3c5d6; color:var(--ink); }
     .controls .on { background:#f3c5d6; color:var(--ink); }
 
-    .lyrics { margin:24px 0 0; padding:20px 18px; max-height:260px; overflow-y:auto; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.07); border-radius:3px; text-align:center; scroll-behavior:auto; }
+    .lyrics { margin:24px 0 0; padding:20px 18px; overflow:visible; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.07); border-radius:3px; text-align:center;  }
     .lyrics p { font-size:14px; line-height:2; color:#bdaebe; transition:color .3s, transform .3s; }
     .lyrics p.blank { height:14px; }
     .lyrics p.active { color:#fff; font-weight:600; transform:scale(1.04); }
@@ -745,7 +745,6 @@ const SONGS = [
         else { p.textContent = raw.trim(); if (!raw.trim()) p.className = "blank"; }
         box.appendChild(p);
       });
-      box.scrollTop = 0;
     }
 
     function choose(i) {
@@ -798,21 +797,10 @@ const SONGS = [
     audio.addEventListener("timeupdate", () => {
       $("cur").textContent = fmt(audio.currentTime);
       if (isFinite(audio.duration)) $("seek").value = audio.currentTime / audio.duration * 100;
-      if (!timed) {
-        // no timestamps: glide down the lyrics in step with the song
-        const box = $("lyrics");
-        if (isFinite(audio.duration) && audio.duration > 0 && !box.matches(":hover, :active")) {
-          box.scrollTop = (box.scrollHeight - box.clientHeight) * (audio.currentTime / audio.duration);
-        }
-        return;
-      }
+      if (!timed) return;
       let active = -1;
       lines.forEach((l, i) => { if (audio.currentTime >= l.t) active = i; });
       lines.forEach((l, i) => l.el.classList.toggle("active", i === active));
-      if (active >= 0) {
-        const box = $("lyrics"), el = lines[active].el;
-        box.scrollTop = el.offsetTop - box.clientHeight / 2 + el.clientHeight / 2;
-      }
     });
 
         const welcome = $("welcomePopup");
