@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Dear Distant Lover</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #97636d;
+      --paper: #fff;
+      --blush: #fdeff4;
+      --stripe: #e9e8e9;
+      --mist: #d9d8d9;
+      --script: "Sacramento", "Snell Roundhand", cursive;
+      --sans: "Figtree", "Avenir Next", "Segoe UI", sans-serif;
+      --size:17px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--ink) repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,.04) 0 1px,
+        transparent 1px 3px
+      );
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+      padding: 8px 0 0;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #c4688a;
+      outline-offset: 3px;
+    }
+
+    /* striped paper column */
+
+    .paper {
+      width: min(100% - 12px, 620px);
+      min-height: calc(100vh - 8px);
+      margin: 0 auto;
+      padding: 16px clamp(10px, 4vw, 38px) 35px;
+      background: repeating-linear-gradient(
+        180deg,
+        var(--paper) 0 21px,
+        var(--stripe) 21px 23px
+      );
+      border-radius: 90px 90px 0 0 / 56px 56px 0 0;
+      overflow: hidden;
+    }
+
+    /* top decoration */
+
+    .top-words {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 18px 28px;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .top-words span {
+      color: var(--ink);
+    }
+
+    /* dark arch */
+
+    .frame {
+      background: var(--ink) repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,.045) 0 1px,
+        transparent 1px 3px
+      );
+      color: #fff;
+    }
+
+    .frame:not(.ending) {
+      padding: 0 9px 10px;
+      border-radius: 50% 50% 0 0 / 150px 150px 0 0;
+    }
+
+    .arch {
+      position: relative;
+      text-align: center;
+      padding: 48px 12px 24px;
+    }
+
+    .dear {
+      display: block;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lover {
+      display: block;
+      font-family: var(--script);
+      font-size: clamp(20px, vw, 80px);
+      font-weight: 400;
+      line-height: .95;
+      white-space: nowrap;
+      text-shadow: .5px 0 currentColor;
+    }
+
+    .arch-lines {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 15px 20px 0;
+    }
+
+    .bloom {
+      position: absolute;
+      bottom: 13px;
+      width: 22px;
+      height: 22px;
+      color: #fff;
+    }
+
+    .bloom.left {
+      left: 10px;
+    }
+
+    .bloom.right {
+      right: 10px;
+    }
+
+    /* blush introduction */
+
+    .blush {
+      background: var(--blush);
+      color: var(--ink);
+      padding: 24px 18px;
+      text-align: center;
+    }
+
+    .intro-text {
+      font-size: 13px;
+      letter-spacing: .5px;
+      line-height: 1.9;
+      color: #655f62;
+    }
+
+    .intro-script {
+      font-family: var(--script);
+      font-size: 34px;
+      color: #8d6c77;
+      margin-top: 8px;
+    }
+
+    /* three options */
+
+    .options {
+      padding: 26px 14px 18px;
+      background: var(--blush);
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      color: #8c777d;
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .option {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--mist);
+      padding: 15px 17px;
+      transition: transform .3s, background .3s;
+    }
+
+    .option:hover {
+      transform: translateY(-3px);
+      background: #fffafd;
+    }
+
+    .option-top {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .option-number {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #b78b98;
+    }
+
+    .option-title {
+      font-family: var(--script);
+      font-size: 37px;
+      font-weight: 400;
+      line-height: 1.1;
+      color: #82636e;
+    }
+
+    .option-arrow {
+      margin-left: auto;
+      font-size: 19px;
+      color: #a98791;
+    }
+
+    .option-description {
+      margin: 6px 0 0 32px;
+      font-size: 11px;
+      color: #777075;
+      line-height: 1.6;
+    }
+
+    /* footer */
+
+    .stripe-gap {
+      height: 32px;
+    }
+
+    .ending {
+      background: var(--ink);
+      color: #fff;
+      text-align: center;
+      padding: 30px 15px 24px;
+    }
+
+    .ending-script {
+      font-family: var(--script);
+      font-size: 36px;
+      line-height: 1.2;
+    }
+
+    .ending-small {
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-top: 10px;
+      color: #ded7da;
+    }
+
+    @media (max-width: 420px) {
+      .paper {
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+
+      .options {
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+
+      .option {
+        padding: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="paper">
+
+    <nav class="top-words" aria-label="Navigation">
+      <span>♡</span>
+      <span>i love you</span>
+      <span>♡</span>
+    </nav>
+
+    <header class="frame">
+      <div class="arch">
+
+        <span class="dear">please read all of these very thoroughly</span>
+
+        <h1 class="lover" style="size: 10px;">Dear Mudassir,</h1>
+
+        <div class="arch-lines">
+          <span>i made this for you</span>
+          <span>with a lot of love and effort ♡</span>
+        </div>
+
+      </div>
+    </header>
+
+    <section class="blush">
+
+      <p class="intro-script">take your time reading this, my love</p>
+    </section>
+
+    <section class="options">
+
+      <p class="section-label">choose where you'd like to go</p>
+
+      <div class="option-list">
+
+        <a href="letters.html" class="option">
+          <div class="option-top">
+            <span class="option-number">01.</span>
+            <h2 class="option-title">The Letters</h2>
+            <span class="option-arrow">↗</span>
+          </div>
+          <p class="option-description">
+            words i never quite knew how to say
+          </p>
+        </a>
+
+        <a href="stars.html" class="option">
+          <div class="option-top">
+            <span class="option-number">02.</span>
+            <h2 class="option-title">The Stars</h2>
+            <span class="option-arrow">↗</span>
+          </div>
+          <p class="option-description">
+            little messages for you to find in the night sky
+          </p>
+        </a>
+
+        <a href="playlist.html" class="option">
+          <div class="option-top">
+            <span class="option-number">03.</span>
+            <h2 class="option-title">The Playlist</h2>
+            <span class="option-arrow">↗</span>
+          </div>
+          <p class="option-description">
+            songs that remind me of you, and songs i hope will remind you of me
+          </p>
+        </a>
+
+      </div>
+    </section>
+
+    <div class="stripe-gap"></div>
+
+    <footer class="ending">
+      <p class="ending-script">with all my love ♡</p>
+      <p class="ending-small">by maryam.</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>

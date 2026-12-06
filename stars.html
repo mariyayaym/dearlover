@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>The Stars — Dear Distant Lover</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+
+  <style>
+
+
+/* welcome popup */
+
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 22px;
+  background: rgba(41, 40, 41, .78);
+  backdrop-filter: blur(5px);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .4s ease, visibility .4s ease;
+}
+
+.welcome-overlay.gone {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-box {
+  width: min(100%, 350px);
+  padding: 38px 25px 32px;
+  text-align: center;
+  color: var(--ink);
+  background: var(--blush);
+  border: 8px solid var(--ink);
+  border-radius: 50% 50% 8px 8px / 55px 55px 8px 8px;
+  box-shadow: 0 15px 50px rgba(0,0,0,.25);
+  animation: welcomeRise .5s ease;
+}
+
+.welcome-heart {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 8px;
+  color: #a87889;
+}
+
+.welcome-box h2 {
+  font-family: var(--script);
+  font-size: 43px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.welcome-box p {
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.9;
+  color: #655f62;
+  margin-bottom: 22px;
+}
+
+.welcome-box button {
+  padding: 10px 22px;
+  border: 2px solid var(--ink);
+  border-radius: 30px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .25s, color .25s;
+}
+
+.welcome-box button:hover {
+  background: var(--ink);
+  color: white;
+}
+
+@keyframes welcomeRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-box {
+    animation: none;
+  }
+}
+
+    :root {
+      --ink: #292829;
+      --paper: #fff;
+      --blush: #fdeff4;
+      --stripe: #e9e8e9;
+      --mist: #d9d8d9;
+      --script: "Sacramento", "Snell Roundhand", cursive;
+      --sans: "Figtree", "Avenir Next", "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    button, a {
+      font: inherit;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid #fdeff4;
+      outline-offset: 5px;
+    }
+
+    /* NAVIGATION */
+
+    .nav {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 17px clamp(16px, 5vw, 50px);
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      background: rgba(41,40,41,.7);
+    }
+
+    .nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .nav a:hover {
+      color: var(--blush);
+    }
+
+    .nav .home {
+      font-family: var(--script);
+      font-size: 27px;
+      letter-spacing: 0;
+    }
+
+    /* NIGHT SKY */
+
+    .sky {
+      position: relative;
+      min-height: calc(100vh - 58px);
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 100%, #3b3448 0%, transparent 48%),
+        radial-gradient(ellipse at 15% 25%, #343044 0%, transparent 38%),
+        linear-gradient(160deg, #171720, #24212e 55%, #171720);
+    }
+
+    .sky::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .35;
+      background:
+        radial-gradient(ellipse at 30% 45%, rgba(219,183,210,.15), transparent 40%),
+        radial-gradient(ellipse at 75% 70%, rgba(174,170,218,.12), transparent 40%);
+      filter: blur(20px);
+    }
+
+    .moon {
+      position: absolute;
+      top: 11%;
+      right: 12%;
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      background: #fff5e9;
+      box-shadow:
+        0 0 20px rgba(255,245,233,.35),
+        0 0 65px rgba(255,245,233,.15);
+    }
+
+    .moon::after {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: 20px;
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      background: #24212e;
+    }
+
+    /* STAR FIELD */
+
+    .star-field {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .tiny-star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: #fff;
+      opacity: .65;
+      animation: twinkle var(--duration, 3s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes twinkle {
+      from {
+        opacity: .2;
+        transform: scale(.7);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1.6);
+      }
+    }
+
+    .shooting-star {
+      position: absolute;
+      top: 15%;
+      left: -20%;
+      width: 100px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #fff);
+      transform: rotate(-28deg);
+      opacity: 0;
+      animation: shooting 8s linear infinite;
+    }
+
+    .shooting-star:nth-child(2) {
+      top: 38%;
+      animation-delay: 4s;
+      animation-duration: 10s;
+    }
+
+    @keyframes shooting {
+      0%, 75% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-28deg);
+      }
+      78% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 0;
+        transform: translate(130vw, 50vh) rotate(-28deg);
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+
+    /* INTRO TEXT */
+
+    .sky-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 55px 20px 20px;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #d5c6d0;
+    }
+
+    h1 {
+      font-family: var(--script);
+      font-weight: 400;
+      font-size: clamp(55px, 12vw, 88px);
+      line-height: 1.15;
+      color: #fff4f5;
+      text-shadow: 0 0 25px rgba(255,230,241,.2);
+      margin: 8px 0;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: #c4b8c5;
+      letter-spacing: .5px;
+    }
+
+    .instruction {
+      margin-top: 20px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #d6bdcc;
+      text-transform: uppercase;
+    }
+
+    /* CLICKABLE STARS */
+
+    .constellation {
+      position: relative;
+      z-index: 3;
+      width: min(100%, 700px);
+      height: 420px;
+      margin: 5px auto 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .star::before {
+      content: "✦";
+      display: block;
+      font-size: 23px;
+      color: #fff7e9;
+      text-shadow:
+        0 0 5px #fff,
+        0 0 14px #ffe8f2,
+        0 0 28px rgba(255,220,239,.7);
+      transition: transform .3s, color .3s, text-shadow .3s;
+      animation: star-pulse 3s ease-in-out infinite alternate;
+    }
+
+    .star:hover::before,
+    .star:focus-visible::before {
+      color: #ffdce9;
+      transform: scale(1.7);
+      text-shadow:
+        0 0 8px #fff,
+        0 0 25px #ffd6e8,
+        0 0 45px #ffd6e8;
+    }
+
+    .star.visited::before {
+      color: #f3c5d6;
+      text-shadow: 0 0 15px #f3c5d6;
+    }
+
+    @keyframes star-pulse {
+      from {
+        opacity: .65;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .star-label {
+      position: absolute;
+      top: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #d8cbd6;
+      font-size: 9px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity .3s;
+      pointer-events: none;
+    }
+
+    .star:hover .star-label,
+    .star:focus-visible .star-label {
+      opacity: 1;
+    }
+
+    /* STAR POSITIONS */
+
+    .s1 { left: 15%; top: 20%; }
+    .s2 { left: 38%; top: 12%; }
+    .s3 { left: 68%; top: 17%; }
+    .s4 { left: 86%; top: 37%; }
+    .s5 { left: 23%; top: 48%; }
+    .s6 { left: 53%; top: 43%; }
+    .s7 { left: 76%; top: 66%; }
+    .s8 { left: 39%; top: 78%; }
+    .s9 { left: 12%; top: 82%; }
+    .s10 { left: 91%; top: 87%; }
+
+    /* MESSAGE PANEL */
+
+    .message-area {
+      position: relative;
+      z-index: 4;
+      width: min(90%, 420px);
+      min-height: 170px;
+      margin: -4px auto 45px;
+      padding: 25px 22px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.2);
+      background: rgba(255,255,255,.07);
+      backdrop-filter: blur(10px);
+      border-radius: 3px;
+      transition: opacity .3s;
+    }
+
+    .message-number {
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: #d7b9c9;
+      text-transform: uppercase;
+    }
+
+    .message-title {
+      font-family: var(--script);
+      font-size: 36px;
+      font-weight: 400;
+      color: #fff0f5;
+      margin: 5px 0;
+    }
+
+    .message-text {
+      font-size: 13px;
+      line-height: 1.9;
+      color: #e4dce4;
+      white-space: pre-line;
+    }
+
+    .message-hint {
+      margin-top: 14px;
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: #bdaebe;
+      text-transform: uppercase;
+    }
+
+    /* BOTTOM */
+
+    .bottom {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 0 15px 30px;
+      color: #c9bdc9;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .bottom-script {
+      font-family: var(--script);
+      font-size: 30px;
+      letter-spacing: 0;
+      color: #f5dce7;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 480px) {
+      .nav {
+        padding: 14px 12px;
+        gap: 8px;
+      }
+
+      .nav a {
+        font-size: 9px;
+      }
+
+      .nav .home {
+        font-size: 23px;
+      }
+
+      .sky-content {
+        padding-top: 48px;
+      }
+
+      .constellation {
+        height: 370px;
+      }
+
+      .moon {
+        width: 55px;
+        height: 55px;
+        right: 9%;
+      }
+
+      .moon::after {
+        width: 55px;
+        height: 55px;
+        left: 16px;
+      }
+
+      .message-area {
+        margin-bottom: 35px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      
+    }
+
+    .music { position: fixed; right: 12px; bottom: 12px; z-index: 900; background: #fdeff4; color: #292829; border: 2px solid #292829; border-radius: 30px; padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .music[hidden] { display: none; }
+  </style>
+</head>
+
+<body>
+
+
+<div class="welcome-overlay" id="welcomePopup">
+  <div class="welcome-box">
+    <span class="welcome-heart">♡</span>
+
+    <h2>a little note</h2>
+
+    <p>
+      i've left something for you in the box below.
+      <br>
+      scroll down a little to find it.
+    </p>
+
+    <button type="button" id="welcomeClose">
+      i'll have a look ♡
+    </button>
+  </div>
+</div>
+
+
+  <nav class="nav">
+    <a href="homepage.html" class="home">♡</a>
+    <a href="homepage.html">HOME</a>
+    <a href="letters.html">THE LETTERS</a>
+    <a href="stars.html">THE STARS</a>
+    <a href="playlist.html">THE PLAYLIST</a>
+  </nav>
+
+  <main class="sky">
+
+    <div class="moon"></div>
+
+    <div class="star-field" id="starField">
+      <div class="shooting-star"></div>
+      <div class="shooting-star"></div>
+    </div>
+
+    <header class="sky-content">
+      <p class="eyebrow">for my moon, my man</p>
+      <h1>The Stars</h1>
+      <p class="subtitle">
+        if you ever look up, maybe you'll find me there, watching over you
+      </p>
+      <p class="instruction">✧ touch a star to view a message ✧</p>
+    </header>
+
+    <section class="constellation" aria-label="Interactive stars">
+
+      <button class="star s1" data-number="01"
+        data-title="no matter how far away you are, there will always be a little part of me wishing you well meri jaan"
+        data-message="no matter how far away you are, there will always be a little part of me wishing you well meri jaan">
+        <span class="star-label">01</span>
+      </button>
+
+      <button class="star s2" data-number="02"
+        data-title="out of everybody else, youre the one that matters to me the most and i love you so much, youre the only one ive ever loved"
+        data-message="out of everybody else, youre the one that matters to me the most and i love you so much, youre the only one ive ever loved">
+        <span class="star-label">02</span>
+      </button>
+
+      <button class="star s3" data-number="03"
+        data-title="you deserve every good thing that the world has to offer mudassir, and i hope you find it all, i hope you find happiness in the smallest things, and that life is gentle with you"
+        data-message="you deserve every good thing that the world has to offer mudassir, and i hope you find it all, i hope you find happiness in the smallest things, and that life is gentle with you">
+        <span class="star-label">03</span>
+      </button>
+
+      <button class="star s4" data-number="04"
+        data-title="I miss you so much, and i hope that one day we can be together again, and that you will always be happy and safe with me"
+        data-message="I miss you so much, and i hope that one day we can be together again, and that you will always be happy and safe with me">
+        <span class="star-label">04</span>
+      </button>
+
+      <button class="star s5" data-number="05"
+        data-title="I love your voice, i love the way you loved me, i love how sweetly you spoke to me, i love how peacefully you'd breathe everytime id be on the phone with you, asleep"
+        data-message="I love your voice, i love the way you loved me, i love how sweetly you spoke to me, i love how peacefully you'd breathe everytime id be on the phone with you, asleep">
+        <span class="star-label">05</span>
+      </button>
+
+      <button class="star s6" data-number="06"
+        data-title="you're so precious to me mudassir, and i hope you know that i genuinely pray for your safety and success, i pray for you before i pray for myself"
+        data-message="you're so precious to me mudassir, and i hope you know that i genuinely pray for your safety and success, i pray for you before i pray for myself">
+        <span class="star-label">06</span>
+      </button>
+
+      <button class="star s7" data-number="07"
+        data-title="you're my moon mudassir, youre the one that makes me feel safe, the one that makes me feel loved, the one that makes me feel like i can be myself, and i love you so much for it"
+        data-message="you're my moon mudassir, youre the one that makes me feel safe, the one that makes me feel loved, the one that makes me feel like i can be myself, and i love you so much for it">
+        <span class="star-label">07</span>
+      </button>
+
+      <button class="star s8" data-number="08"
+        data-title="as long as im alive, nothing is gonna hurt you baby, as long as im alive, you'll always be loved and looked after"
+        data-message="as long as im alive, nothing is gonna hurt you baby, as long as im alive, you'll always be loved and looked after">
+        <span class="star-label">08</span>
+      </button>
+
+      <button class="star s9" data-number="09"
+        data-title="i know how you've slipped away and now you feel distant, i know how hard life is on you and i cant help but wish i could be there to hold you and make it all better"
+        data-message="i know how you've slipped away and now you feel distant, i know how hard life is on you and i cant help but wish i could be there to hold you and make it all better">
+        <span class="star-label">09</span>
+      </button>
+
+      <button class="star s10" data-number="10"
+        data-title="you always mattered to me more than anyone meri jaan, i hope you come back, i hope i get to see you again, i hope we can be together again, i'll be aching for your sweet return"
+        data-message="you always mattered to me more than anyone meri jaan, i hope you come back, i hope i get to see you again, i hope we can be together again, i'll be aching for your sweet return">
+        <span class="star-label">10</span>
+      </button>
+
+    </section>
+
+    <section class="message-area" aria-live="polite">
+      <p class="message-number" id="messageNumber">A MESSAGE FOR YOU</p>
+      <h2 class="message-title" id="messageTitle">Choose a star</h2>
+      <p class="message-text" id="messageText"></p>
+      <p class="message-hint" id="messageHint"> ✧</p>
+    </section>
+
+    <footer class="bottom">
+      <p class="bottom-script"> ♡</p>
+      <p>i miss you so much mudassir</p>
+    </footer>
+
+    
+
+  </main>
+
+  <button type="button" class="music" id="musicBtn" hidden>play music</button>
+
+  <script>
+
+    // MUSIC: change the file name here
+    const MUSIC_FILE = "bg.mp3";
+    const audio = new Audio(MUSIC_FILE);
+    audio.loop = true;
+    const musicBtn = document.getElementById("musicBtn");
+    function showMusic() { musicBtn.textContent = audio.paused ? "play music" : "pause music"; }
+    audio.addEventListener("play", showMusic);
+    audio.addEventListener("pause", showMusic);
+    audio.addEventListener("error", () => { musicBtn.hidden = true; });
+    audio.addEventListener("loadedmetadata", () => {
+      const t = parseFloat(sessionStorage.getItem("musicTime") || "0");
+      if (t > 0 && t < audio.duration) audio.currentTime = t;
+    });
+    setInterval(() => { try { if (!audio.paused) sessionStorage.setItem("musicTime", audio.currentTime); } catch (e) {} }, 1000);
+    musicBtn.addEventListener("click", () => { audio.paused ? audio.play().catch(() => {}) : audio.pause(); });
+    document.getElementById("welcomeClose").addEventListener("click", () => {
+      musicBtn.hidden = false;
+      audio.play().catch(showMusic);
+    });
+
+    // CREATE RANDOM BACKGROUND STARS
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  const welcomePopup = document.getElementById("welcomePopup");
+  const welcomeClose = document.getElementById("welcomeClose");
+
+  if (!welcomePopup || !welcomeClose) return;
+
+  welcomeClose.addEventListener("click", function () {
+    welcomePopup.classList.add("gone");
+  });
+});
+
+
+    const starField = document.getElementById("starField");
+
+    for (let i = 0; i < 95; i++) {
+      const star = document.createElement("span");
+
+      star.className = "tiny-star";
+
+      star.style.left = Math.random() * 100 + "%";
+      star.style.top = Math.random() * 100 + "%";
+      star.style.setProperty("--duration", (2 + Math.random() * 4) + "s");
+      star.style.setProperty("--delay", (Math.random() * 4) + "s");
+
+      const size = 1 + Math.random() * 2;
+      star.style.width = size + "px";
+      star.style.height = size + "px";
+
+      starField.appendChild(star);
+    }
+
+    // STAR MESSAGE SYSTEM
+
+    const stars = document.querySelectorAll(".star");
+
+    const messageNumber = document.getElementById("messageNumber");
+    const messageTitle = document.getElementById("messageTitle");
+    const messageText = document.getElementById("messageText");
+    const messageHint = document.getElementById("messageHint");
+
+    let discovered = 0;
+
+    stars.forEach((star) => {
+      star.addEventListener("click", () => {
+
+        const number = star.dataset.number;
+        const title = star.dataset.title;
+        const message = star.dataset.message;
+
+        messageNumber.textContent = "STAR " + number;
+        messageTitle.textContent = "";
+        messageText.textContent = message;
+        messageHint.textContent = "✧ a little piece of my heart ✧";
+
+        if (!star.classList.contains("visited")) {
+          star.classList.add("visited");
+          discovered++;
+        }
+
+        if (discovered === stars.length) {
+          messageHint.textContent = "✧ you've found all my stars ♡ ✧";
+        }
+
+      });
+    });
+  </script>
+
+</body>
+</html>

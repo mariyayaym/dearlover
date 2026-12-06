@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>The Playlist — Dear Distant Lover</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#292829; --blush:#fdeff4; --stripe:#e9e8e9; --script:"Sacramento","Snell Roundhand",cursive; --sans:"Figtree","Avenir Next","Segoe UI",sans-serif; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { min-height:100vh; background:var(--ink) repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px); color:#fff; font-family:var(--sans); line-height:1.6; overflow-x:hidden; }
+    button, a { font:inherit; color:inherit; }
+    button { background:none; border:0; cursor:pointer; }
+    button:focus-visible, a:focus-visible { outline:2px solid var(--blush); outline-offset:4px; }
+
+    .nav { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px clamp(12px,5vw,50px); border-bottom:1px solid rgba(255,255,255,.12); }
+    .nav a { text-decoration:none; font-size:11px; font-weight:600; letter-spacing:1px; }
+    .nav a:hover { color:var(--blush); }
+    .nav .home { font-family:var(--script); font-size:27px; letter-spacing:0; }
+
+    .wrap { overflow-x:clip; width:min(100% - 24px,520px); margin:0 auto; padding:34px 0 60px; text-align:center; }
+    .eyebrow { font-size:10px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:#d5c6d0; }
+    h1 { font:400 clamp(52px,14vw,76px)/1.1 var(--script); color:#fff4f5; margin:4px 0 22px; }
+
+    /* vinyl */
+    .player { position:relative; width:min(78vw,300px); margin:0 auto; aspect-ratio:1; }
+    .vinyl { position:absolute; inset:0; border-radius:50%; animation:spin 5s linear infinite; animation-play-state:paused;
+      background:radial-gradient(circle,transparent 0 30%,rgba(255,255,255,.05) 30.5% 31%,transparent 31.5% 45%,rgba(255,255,255,.05) 45.5% 46%,transparent 46.5% 60%,rgba(255,255,255,.05) 60.5% 61%,transparent 62%),
+      conic-gradient(from 20deg,#151415,#2b292b,#151415 25%,#2b292b 50%,#151415 75%,#2b292b,#151415);
+      box-shadow:0 12px 40px rgba(0,0,0,.5), inset 0 0 0 5px #0e0d0e; }
+    .playing .vinyl { animation-play-state:running; }
+    .label { position:absolute; inset:34%; border-radius:50%; background:var(--blush) center/cover; display:grid; place-items:center; color:var(--ink); font:400 22px var(--script); box-shadow:0 0 0 3px #0e0d0e; }
+    .label::after { content:""; position:absolute; width:9px; height:9px; border-radius:50%; background:var(--ink); }
+    .arm { position:absolute; top:-2%; right:0; width:46%; height:8px; transform-origin:92% 50%; transform:rotate(-36deg); transition:transform 1s ease; z-index:2; }
+    .arm::before { content:""; position:absolute; inset:0; border-radius:8px; background:linear-gradient(90deg,#cfcbce,#8d898c); }
+    .arm::after { content:""; position:absolute; left:-4px; top:-5px; width:22px; height:16px; border-radius:3px; background:#e9e5e8; }
+    .playing .arm { transform:rotate(-8deg); }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    .now { margin-top:22px; }
+    .now b { display:block; font:400 34px/1.2 var(--script); color:#fff0f5; }
+    .now span { font-size:12px; color:#c4b8c5; letter-spacing:.5px; }
+    .note { min-height:18px; margin-top:4px; font-size:11px; color:#f3c5d6; }
+
+    .bar { margin:16px auto 0; display:flex; align-items:center; gap:10px; font-size:11px; color:#c4b8c5; }
+    .bar input { flex:1; accent-color:#f3c5d6; min-width:0; }
+    .controls { margin:10px 0 0; display:flex; justify-content:center; align-items:center; gap:18px; }
+    .controls button { width:44px; height:44px; border:2px solid #f3c5d6; border-radius:50%; font-size:16px; }
+    .controls .play { width:58px; height:58px; background:var(--blush); color:var(--ink); border-color:var(--blush); font-size:20px; }
+    .controls button:hover { background:#f3c5d6; color:var(--ink); }
+    .controls .on { background:#f3c5d6; color:var(--ink); }
+
+    .lyrics { margin:24px 0 0; padding:20px 18px; max-height:260px; overflow-y:auto; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.07); border-radius:3px; text-align:center; scroll-behavior:smooth; }
+    .lyrics p { font-size:14px; line-height:2; color:#bdaebe; transition:color .3s, transform .3s; }
+    .lyrics p.blank { height:14px; }
+    .lyrics p.active { color:#fff; font-weight:600; transform:scale(1.04); }
+    .lyrics .empty { color:#bdaebe; font-size:12px; }
+
+    .tracks { list-style:none; margin-top:24px; text-align:left; }
+    .tracks button { width:100%; display:flex; gap:12px; align-items:baseline; padding:11px 8px; border-bottom:1px solid rgba(255,255,255,.12); text-align:left; }
+    .tracks button:hover { background:rgba(255,255,255,.06); }
+    .tracks .n { width:24px; font-size:11px; color:#d7b9c9; letter-spacing:1px; }
+    .tracks .t { flex:1; font-size:14px; overflow-wrap:anywhere; }
+    .tracks .a { font-size:11px; color:#bdaebe; }
+    .tracks .current .t { color:#f3c5d6; font-weight:700; }
+    .bottom { margin-top:30px; font:400 30px var(--script); color:#f5dce7; }
+
+    @media (max-width:480px){ .nav a{font-size:9px;} .nav .home{font-size:23px;} .tracks .a{display:none;} }
+    @media (prefers-reduced-motion:reduce){ .vinyl{animation:none;} .arm,.lyrics{transition:none;scroll-behavior:auto;} }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="homepage.html" class="home">♡</a>
+    <a href="homepage.html">HOME</a>
+    <a href="letters.html">THE LETTERS</a>
+    <a href="stars.html">THE STARS</a>
+    <a href="playlist.html">THE PLAYLIST</a>
+  </nav>
+
+  <main class="wrap" id="wrap">
+    <p class="eyebrow">for my love</p>
+    <h1>The Playlist</h1>
+
+    <div class="player">
+      <div class="vinyl" aria-hidden="true"><div class="label" id="label">♡</div></div>
+      <div class="arm" aria-hidden="true"></div>
+    </div>
+
+    <div class="now">
+      <b id="title">Press play</b>
+      <span id="artist">10 songs, picked for you</span>
+      <p class="note" id="note" role="status"></p>
+    </div>
+
+    <div class="bar">
+      <span id="cur">0:00</span>
+      <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+      <span id="dur">0:00</span>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="shuffle" aria-label="Shuffle" aria-pressed="false">⇄</button>
+      <button type="button" id="prev" aria-label="Previous song">⏮</button>
+      <button type="button" class="play" id="play" aria-label="Play">▶</button>
+      <button type="button" id="next" aria-label="Next song">⏭</button>
+      <button type="button" id="loop" aria-label="Repeat this song" aria-pressed="false">↻</button>
+    </div>
+
+    <div class="lyrics" id="lyrics" aria-live="off"><p class="empty">lyrics appear here</p></div>
+
+    <ol class="tracks" id="tracks"></ol>
+    <p class="bottom">♡</p>
+  </main>
+
+  <script>
+    /* ==========================================================
+       YOUR 13 SONGS. Edit only inside the quote marks / backticks.
+       file   = the mp3 name uploaded next to this page
+       cover  = optional picture for the vinyl centre, or "" for none
+       lyrics = paste the lyrics between the backticks.
+                OPTIONAL: to make lines light up in time, start each
+                line with its time, like  [0:12] your line here
+       ========================================================== */
+    const SONGS = [
+      { title: "Song 1",  artist: "Artist", file: "song1.mp3",  cover: "", lyrics: `` },
+      { title: "Song 2",  artist: "Artist", file: "song2.mp3",  cover: "", lyrics: `` },
+      { title: "Song 3",  artist: "Artist", file: "song3.mp3",  cover: "", lyrics: `` },
+      { title: "Song 4",  artist: "Artist", file: "song4.mp3",  cover: "", lyrics: `` },
+      { title: "Song 5",  artist: "Artist", file: "song5.mp3",  cover: "", lyrics: `` },
+      { title: "Song 6",  artist: "Artist", file: "song6.mp3",  cover: "", lyrics: `` },
+      { title: "Song 7",  artist: "Artist", file: "song7.mp3",  cover: "", lyrics: `` },
+      { title: "Song 8",  artist: "Artist", file: "song8.mp3",  cover: "", lyrics: `` },
+      { title: "Song 9",  artist: "Artist", file: "song9.mp3",  cover: "", lyrics: `` },
+      { title: "Song 10", artist: "Artist", file: "song10.mp3", cover: "", lyrics: `` },
+      { title: "Song 11", artist: "Artist", file: "song11.mp3", cover: "", lyrics: `` },
+      { title: "Song 12", artist: "Artist", file: "song12.mp3", cover: "", lyrics: `` },
+      { title: "Song 13", artist: "Artist", file: "song13.mp3", cover: "", lyrics: `` }
+    ];
+
+    const $ = id => document.getElementById(id);
+    const audio = new Audio();
+    audio.preload = "metadata";
+    let index = 0, shuffle = false, loop = false, lines = [], timed = false, loaded = false;
+
+    const fmt = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00";
+
+    // track list
+    SONGS.forEach((s, i) => {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.innerHTML = '<span class="n"></span><span class="t"></span><span class="a"></span>';
+      b.children[0].textContent = String(i + 1).padStart(2, "0");
+      b.children[1].textContent = s.title;
+      b.children[2].textContent = s.artist;
+      b.addEventListener("click", () => { choose(i); start(); });
+      li.appendChild(b);
+      $("tracks").appendChild(li);
+    });
+
+    function buildLyrics(text) {
+      const box = $("lyrics");
+      box.textContent = "";
+      lines = []; timed = false;
+      if (!text.trim()) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "♡"; box.appendChild(p); return; }
+      text.split("\n").forEach(raw => {
+        const m = raw.match(/^\s*\[(\d+):(\d{1,2}(?:\.\d+)?)\]\s*(.*)$/);
+        const p = document.createElement("p");
+        if (m) { timed = true; p.textContent = m[3]; lines.push({ t: +m[1] * 60 + parseFloat(m[2]), el: p }); }
+        else { p.textContent = raw.trim(); if (!raw.trim()) p.className = "blank"; }
+        box.appendChild(p);
+      });
+      box.scrollTop = 0;
+    }
+
+    function choose(i) {
+      index = (i + SONGS.length) % SONGS.length;
+      const s = SONGS[index];
+      audio.src = s.file;
+      loaded = true;
+      $("title").textContent = s.title;
+      $("artist").textContent = s.artist;
+      $("note").textContent = "";
+      const label = $("label");
+      label.style.backgroundImage = s.cover ? "url('" + s.cover.replace(/'/g, "%27") + "')" : "";
+      label.textContent = s.cover ? "" : "♡";
+      buildLyrics(s.lyrics);
+      document.querySelectorAll(".tracks li").forEach((li, n) => li.classList.toggle("current", n === index));
+      $("seek").value = 0; $("cur").textContent = "0:00"; $("dur").textContent = "0:00";
+    }
+
+    function start() { audio.play().catch(() => {}); }
+    function nextIndex(step) {
+      if (shuffle && step > 0 && SONGS.length > 1) { let n; do { n = Math.floor(Math.random() * SONGS.length); } while (n === index); return n; }
+      return index + step;
+    }
+
+    $("play").addEventListener("click", () => {
+      if (!loaded) choose(0);
+      audio.paused ? start() : audio.pause();
+    });
+    $("next").addEventListener("click", () => { choose(nextIndex(1)); start(); });
+    $("prev").addEventListener("click", () => {
+      if (loaded && audio.currentTime > 3) audio.currentTime = 0; else { choose(index - 1); start(); }
+    });
+    $("shuffle").addEventListener("click", e => { shuffle = !shuffle; e.currentTarget.classList.toggle("on", shuffle); e.currentTarget.setAttribute("aria-pressed", shuffle); });
+    $("loop").addEventListener("click", e => { loop = !loop; audio.loop = loop; e.currentTarget.classList.toggle("on", loop); e.currentTarget.setAttribute("aria-pressed", loop); });
+    $("seek").addEventListener("input", e => { if (isFinite(audio.duration)) audio.currentTime = audio.duration * e.target.value / 100; });
+
+    audio.addEventListener("play", () => { $("wrap").classList.add("playing"); $("play").textContent = "❚❚"; $("play").setAttribute("aria-label", "Pause"); });
+    audio.addEventListener("pause", () => { $("wrap").classList.remove("playing"); $("play").textContent = "▶"; $("play").setAttribute("aria-label", "Play"); });
+    audio.addEventListener("loadedmetadata", () => { $("dur").textContent = fmt(audio.duration); });
+    audio.addEventListener("ended", () => { choose(nextIndex(1)); start(); });
+    audio.addEventListener("error", () => { $("note").textContent = "this song's file wasn't found: " + SONGS[index].file; });
+    audio.addEventListener("timeupdate", () => {
+      $("cur").textContent = fmt(audio.currentTime);
+      if (isFinite(audio.duration)) $("seek").value = audio.currentTime / audio.duration * 100;
+      if (!timed) return;
+      let active = -1;
+      lines.forEach((l, i) => { if (audio.currentTime >= l.t) active = i; });
+      lines.forEach((l, i) => l.el.classList.toggle("active", i === active));
+      if (active >= 0) {
+        const box = $("lyrics"), el = lines[active].el;
+        box.scrollTop = el.offsetTop - box.clientHeight / 2 + el.clientHeight / 2;
+      }
+    });
+
+    if ("mediaSession" in navigator) {
+      navigator.mediaSession.setActionHandler("nexttrack", () => $("next").click());
+      navigator.mediaSession.setActionHandler("previoustrack", () => $("prev").click());
+    }
+  </script>
+</body>
+</html>
