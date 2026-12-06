@@ -11,7 +11,7 @@ window.SITE_CONFIG = {
   email: "",      // e.g. "you@example.com"
 
   // Music file you uploaded, e.g. "song.mp3"
-  music: "pictures/Infrunami.mp3",
+  music: "Infrunami.mp3",
 
   // Photos you uploaded, e.g. ["photo1.jpg", "photo2.jpg"]
   photos: []

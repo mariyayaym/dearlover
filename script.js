@@ -171,10 +171,10 @@
 // size   = width in pixels
 // tilt   = rotation in degrees (minus tilts left)
 var STICKERS = [
-  { file: "pictures/sticker1.png", place: "top",       left: 100, top: 4,  size: 90, tilt: 12, width: 200},
-  { file: "pictures/sticker2.png", place: "window",    left: 68, top: 32, size: 90, tilt: 0 },
-  { file: "pictures/sticker3.png", place: "keepsakes", left: -10,  top: 132, size: 100, tilt: 8 },
-  { file: "pictures/sticker4.png", place: "ending",    left: 76, top: 85, size: 200, tilt: 0 }
+  { file: "sticker1.png", place: "top",       left: 100, top: 4,  size: 90, tilt: 12, width: 200},
+  { file: "sticker2.png", place: "window",    left: 68, top: 32, size: 90, tilt: 0 },
+  { file: "sticker3.png", place: "keepsakes", left: -10,  top: 132, size: 100, tilt: 8 },
+  { file: "sticker4.png", place: "ending",    left: 76, top: 85, size: 200, tilt: 0 }
 ];
 
 (function () {
