@@ -1,0 +1,26 @@
+/* Layout fixes for all screen sizes */
+img { max-width: 100%; }
+.top-words { flex-wrap: wrap; justify-content: center; text-align: center; gap: 4px 16px; }
+.arch-lines p { min-width: 0; overflow-wrap: anywhere; }
+
+/* The window grows to fit its text instead of letting it overlap */
+.window { height: auto; min-height: 420px; display: flex; flex-direction: column; justify-content: space-around; gap: 28px; padding: 48px 4%; }
+.window .whisper { position: relative; inset: auto; max-width: 100%; overflow-wrap: anywhere; }
+.window .w1 { align-self: flex-start; }
+.window .w2 { align-self: flex-end; }
+.window .w3 { align-self: flex-start; }
+.window .w3 br { display: none; }
+
+#secretText { white-space: pre-line; overflow-wrap: anywhere; }
+
+@media (max-width: 480px) {
+  .paper { width: calc(100% - 8px); padding-left: 6px; padding-right: 6px; border-radius: 50px 50px 0 0 / 36px 36px 0 0; }
+  .arch { padding-left: 4px; padding-right: 4px; }
+  .arch-lines { padding-left: 30px; padding-right: 30px; }
+  .lover { font-size: clamp(38px, 13vw, 62px); }
+  .window .whisper { font-size: 12px; line-height: 1.45; }
+  .letter-paper { font-size: 15px; padding-left: 14px; padding-right: 14px; }
+  .one-day span { font-size: 30px; }
+  .under-tiles, .crest-words { flex-wrap: wrap; justify-content: center; }
+  #window > img, .arch > img, #keepsakes > img, #ending > img { zoom: .7; }
+}
