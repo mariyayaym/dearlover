@@ -53,7 +53,7 @@
     .controls button:hover { background:#f3c5d6; color:var(--ink); }
     .controls .on { background:#f3c5d6; color:var(--ink); }
 
-    .lyrics { margin:24px 0 0; padding:20px 18px; max-height:260px; overflow-y:auto; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.07); border-radius:3px; text-align:center; scroll-behavior:smooth; }
+    .lyrics { margin:24px 0 0; padding:20px 18px; max-height:260px; overflow-y:auto; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.07); border-radius:3px; text-align:center; scroll-behavior:auto; }
     .lyrics p { font-size:14px; line-height:2; color:#bdaebe; transition:color .3s, transform .3s; }
     .lyrics p.blank { height:14px; }
     .lyrics p.active { color:#fff; font-weight:600; transform:scale(1.04); }
@@ -70,9 +70,30 @@
 
     @media (max-width:480px){ .nav a{font-size:9px;} .nav .home{font-size:23px;} .tracks .a{display:none;} }
     @media (prefers-reduced-motion:reduce){ .vinyl{animation:none;} .arm,.lyrics{transition:none;scroll-behavior:auto;} }
+
+    /* welcome popup */
+    .welcome-overlay { position:fixed; inset:0; z-index:1000; display:flex; justify-content:center; align-items:center; padding:22px; background:rgba(41,40,41,.78); backdrop-filter:blur(5px); transition:opacity .4s ease, visibility .4s ease; }
+    .welcome-overlay.gone { opacity:0; visibility:hidden; pointer-events:none; }
+    .welcome-box { width:min(100%,350px); padding:38px 25px 32px; text-align:center; color:var(--ink); background:var(--blush); border:8px solid var(--ink); border-radius:50% 50% 8px 8px / 55px 55px 8px 8px; box-shadow:0 15px 50px rgba(0,0,0,.25); animation:welcomeRise .5s ease; }
+    .welcome-heart { display:block; font-size:28px; margin-bottom:8px; color:#a87889; }
+    .welcome-box h2 { font:400 40px/1.2 var(--script); margin-bottom:12px; }
+    .welcome-box p { font-size:13px; line-height:1.9; color:#655f62; margin-bottom:22px; }
+    .welcome-box button { padding:10px 22px; border:2px solid var(--ink); border-radius:30px; font-size:12px; font-weight:700; color:var(--ink); transition:background .25s,color .25s; }
+    .welcome-box button:hover { background:var(--ink); color:#fff; }
+    @keyframes welcomeRise { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
+    @media (prefers-reduced-motion:reduce){ .welcome-box{animation:none;} }
   </style>
 </head>
 <body>
+  <div class="welcome-overlay" id="welcomePopup" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-box">
+      <span class="welcome-heart">&#9825;</span>
+      <h2 id="welcomeTitle">for you, mudassir</h2>
+      <p>every single lyric here is dedicated to you.
+        <br>i love you, and these songs say what i feel for you.</p>
+      <button type="button" id="welcomeClose">i'll listen &#9825;</button>
+    </div>
+  </div>
   <nav class="nav">
     <a href="homepage.html" class="home">♡</a>
     <a href="homepage.html">HOME</a>
@@ -186,6 +207,14 @@
       label.style.backgroundImage = s.cover ? "url('" + s.cover.replace(/'/g, "%27") + "')" : "";
       label.textContent = s.cover ? "" : "♡";
       buildLyrics(s.lyrics);
+      if (!s.lyrics.trim()) {
+        // no lyrics in the list: look for a text file named like the song, e.g. song3.mp3 -> song3.txt
+        const wanted = index;
+        fetch(encodeURI(s.file.replace(/\.mp3$/i, ".txt")))
+          .then(r => r.ok ? r.text() : "")
+          .then(t => { if (wanted === index && t.trim()) buildLyrics(t); })
+          .catch(() => {});
+      }
       document.querySelectorAll(".tracks li").forEach((li, n) => li.classList.toggle("current", n === index));
       $("seek").value = 0; $("cur").textContent = "0:00"; $("dur").textContent = "0:00";
     }
@@ -216,7 +245,14 @@
     audio.addEventListener("timeupdate", () => {
       $("cur").textContent = fmt(audio.currentTime);
       if (isFinite(audio.duration)) $("seek").value = audio.currentTime / audio.duration * 100;
-      if (!timed) return;
+      if (!timed) {
+        // no timestamps: glide down the lyrics in step with the song
+        const box = $("lyrics");
+        if (isFinite(audio.duration) && audio.duration > 0 && !box.matches(":hover, :active")) {
+          box.scrollTop = (box.scrollHeight - box.clientHeight) * (audio.currentTime / audio.duration);
+        }
+        return;
+      }
       let active = -1;
       lines.forEach((l, i) => { if (audio.currentTime >= l.t) active = i; });
       lines.forEach((l, i) => l.el.classList.toggle("active", i === active));
@@ -225,6 +261,13 @@
         box.scrollTop = el.offsetTop - box.clientHeight / 2 + el.clientHeight / 2;
       }
     });
+
+        const welcome = $("welcomePopup");
+    const closeWelcome = () => { welcome.classList.add("gone"); document.removeEventListener("keydown", onKey); };
+    const onKey = e => { if (e.key === "Escape") closeWelcome(); };
+    $("welcomeClose").addEventListener("click", closeWelcome);
+    document.addEventListener("keydown", onKey);
+    $("welcomeClose").focus();
 
     if ("mediaSession" in navigator) {
       navigator.mediaSession.setActionHandler("nexttrack", () => $("next").click());
