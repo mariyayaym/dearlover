@@ -305,7 +305,25 @@
     }
   </style>
 </head>
-
+<script src="config.js"></script>
+<script>
+(function () {
+  var c = window.SITE_CONFIG || {};
+  var url = (c.supabaseUrl || "").replace(/\/+$/, ""), key = c.supabaseKey || "";
+  function st(k, v) { try { if (v !== undefined) localStorage.setItem(k, v); return localStorage.getItem(k); } catch (e) { return null; } }
+  var p = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
+  if (p.get("me") === "1") st("ddl-owner", "yes");
+  if (!url || !key || key.indexOf("sb_secret_") === 0 || st("ddl-owner") === "yes") return;
+  var tag = (p.get("k") || h.get("k") || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
+  var id = st("ddl-visitor") || (window.crypto && crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, function () { return Math.floor(Math.random() * 16).toString(16); }));
+  st("ddl-visitor", id);
+  fetch(url + "/rest/v1/visits", {
+    method: "POST", keepalive: true,
+    headers: { apikey: key, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify({ visitor_id: id, event: "load", tag: tag || null })
+  }).catch(function () {});
+})();
+</script>
 <body>
 
   <main class="paper">
