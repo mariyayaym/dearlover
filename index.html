@@ -318,11 +318,18 @@
   var tag = (p.get("k") || h.get("k") || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
   var id = st("ddl-visitor") || (window.crypto && crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, function () { return Math.floor(Math.random() * 16).toString(16); }));
   st("ddl-visitor", id);
-  fetch(url + "/rest/v1/visits", {
-    method: "POST", keepalive: true,
-    headers: { apikey: key, "Content-Type": "application/json", Prefer: "return=minimal" },
-    body: JSON.stringify({ visitor_id: id, event: "load", tag: tag || null })
-  }).catch(function () {});
+  function send(ev) {
+    fetch(url + "/rest/v1/visits", {
+      method: "POST", keepalive: true,
+      headers: { apikey: key, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ visitor_id: id, event: ev, tag: tag || null })
+    }).catch(function () {});
+  }
+  send("load");
+  var sent = false;
+  document.addEventListener("click", function (e) {
+    if (!sent && e.target.closest && e.target.closest("#openBtn, .seal")) { sent = true; send("open"); }
+  });
 })();
 </script>
 <body>
